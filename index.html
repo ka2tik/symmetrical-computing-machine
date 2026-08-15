@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Synapse — Personal AI Memory Engine</title>
+  <meta name="description" content="An evolving digital model of a real human. A personal AI memory engine that remembers, connects and understands you over time." />
+
+  <!-- Premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c8bff' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Ccircle cx='5' cy='12' r='1.4'/%3E%3Ccircle cx='19' cy='12' r='1.4'/%3E%3Ccircle cx='12' cy='5' r='1.4'/%3E%3Ccircle cx='12' cy='19' r='1.4'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="pulse"></span>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="3.2" />
+            <circle cx="5" cy="12" r="1.4" />
+            <circle cx="19" cy="12" r="1.4" />
+            <circle cx="12" cy="5" r="1.4" />
+            <circle cx="12" cy="19" r="1.4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Synapse</span>
+          <span class="brand-sub">Memory Engine</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item" data-route="dashboard"><span class="nav-icon" data-ico="dashboard"></span>Dashboard</button>
+        <button class="nav-item" data-route="memory"><span class="nav-icon" data-ico="memory"></span>Memory</button>
+        <button class="nav-item" data-route="timeline"><span class="nav-icon" data-ico="timeline"></span>Timeline</button>
+        <button class="nav-item" data-route="ideas"><span class="nav-icon" data-ico="ideas"></span>Ideas</button>
+        <button class="nav-item" data-route="thoughts"><span class="nav-icon" data-ico="thoughts"></span>Thoughts</button>
+        <button class="nav-item" data-route="tasks"><span class="nav-icon" data-ico="tasks"></span>Tasks</button>
+        <button class="nav-item" data-route="personality"><span class="nav-icon" data-ico="personality"></span>Personality</button>
+        <button class="nav-item" data-route="insights"><span class="nav-icon" data-ico="insights"></span>Insights</button>
+        <button class="nav-item" data-route="chat"><span class="nav-icon" data-ico="chat"></span>Chat</button>
+        <button class="nav-item" data-route="settings"><span class="nav-icon" data-ico="settings"></span>Settings</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="brain-health" id="brainHealth">
+          <div class="bh-label">Model health</div>
+          <div class="bh-bar"><span id="brainHealthBar"></span></div>
+          <div class="bh-meta"><span id="brainHealthPct">0%</span><span id="brainHealthCount">0 memories</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main column -->
+    <div class="main">
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="breadcrumb" id="breadcrumb">Dashboard</div>
+        </div>
+        <div class="topbar-center">
+          <button class="search-trigger" id="searchTrigger">
+            <span class="search-ico" data-ico="search"></span>
+            <span class="search-ph">Search memories, people, projects…</span>
+            <kbd class="kbd">/</kbd>
+          </button>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="quickAddBtn" title="Quick add memory (N)">
+            <span data-ico="plus"></span>
+          </button>
+          <div class="avatar" id="avatarBtn" title="Open profile"></div>
+        </div>
+      </header>
+
+      <!-- View container -->
+      <main id="view" class="view"></main>
+    </div>
+  </div>
+
+  <!-- Global overlays -->
+  <div id="modalRoot"></div>
+  <div id="paletteRoot"></div>
+  <div id="toastRoot" class="toasts"></div>
+  <div id="onboardRoot"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
